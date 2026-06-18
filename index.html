@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joey Drew Studios - Archivos Secretos</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #1a1108;
+            color: #f4d06f;
+            font-family: 'Special Elite', 'Courier New', Courier, monospace;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            border: 10px solid #2b1d0e;
+        }
+        
+        #marco-izquierdo {
+            width: 25%;
+            background-color: #2b1d0e;
+            border-right: 5px double #f4d06f;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.8);
+        }
+        #marco-izquierdo h2 {
+            color: #f4d06f;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px #000;
+            border-bottom: 2px solid #f4d06f;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+        .menu-link {
+            display: block;
+            width: 100%;
+            background-color: #1a1108;
+            color: #e5b54f;
+            padding: 12px;
+            margin: 8px 0;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #f4d06f;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-link:hover {
+            background-color: #f4d06f;
+            color: #1a1108;
+            box-shadow: 0 0 15px #f4d06f;
+            transform: scale(1.03);
+        }
+
+        #marco-central {
+            width: 55%;
+            height: 100%;
+            background-color: #23170b;
+            position: relative;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #23170b;
+        }
+
+        #marco-right {
+            width: 20%;
+            background-color: #2b1d0e;
+            border-left: 5px double #f4d06f;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        .mancha-tinta {
+            width: 80px;
+            height: 80px;
+            background: #000;
+            border-radius: 50%;
+            filter: blur(2px);
+            box-shadow: 10px 20px 0 #000, -15px 10px 0 #000, 5px -15px 0 #000;
+            margin: 20px auto;
+        }
+        .advertencia {
+            font-size: 0.8rem;
+            color: #8c6623;
+            border: 1px dashed #8c6623;
+            padding: 10px;
+            background-color: #1a1108;
+        }
+        .studio-logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #000;
+            background-color: #f4d06f;
+            padding: 5px 10px;
+            transform: rotate(-3deg);
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MARCO IZQUIERDO -->
+    <div id="marco-izquierdo">
+        <h2>JOEY DREW<br>STUDIOS</h2>
+        <a class="menu-link" onclick="cargarPagina('introduccion.html')">INTRODUCCIÓN</a>
+        <a class="menu-link" onclick="cargarPagina('de-que-trata.html')">¿DE QUÉ TRATA?</a>
+        <a class="menu-link" onclick="cargarPagina('el-juego.html')">EL JUEGO (MECÁNICAS)</a>
+        <!-- Nueva vinculación -->
+        <a class="menu-link" onclick="cargarPagina('archivos-personal.html')">ARCHIVOS DE PERSONAL</a>
+    </div>
+
+    <!-- MARCO CENTRAL -->
+    <div id="marco-central">
+        <iframe id="contenedor-contenido" src="introduccion.html"></iframe>
+    </div>
+
+    <!-- MARCO DERECHO -->
+    <div id="marco-right">
+        <div class="studio-logo">JOEY DREW</div>
+        <div>
+            <div class="mancha-tinta"></div>
+            <p style="color: #a67c37; font-style: italic; margin-top: 40px; font-size: 0.9rem;">
+                "The Ink Machine breathes..."
+            </p>
+        </div>
+        <div class="advertencia">
+            <strong>REPORTE DEL TALLER:</strong><br>
+            Cuidado con las tuberías. La presión de la tinta está al 100%. No te dejes atrapar.
+        </div>
+    </div>
+
+    <script>
+        function cargarPagina(url) {
+            document.getElementById('contenedor-contenido').src = url;
+        }
+    </script>
+</body>
+</html>

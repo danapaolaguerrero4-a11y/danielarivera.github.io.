@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #23170b; 
+            color: #f4d06f; 
+            font-family: 'Special Elite', monospace; 
+            padding: 30px; 
+            line-height: 1.6; 
+        }
+        h1 { 
+            color: #fff; 
+            border-bottom: 2px solid #e5b54f; 
+            padding-bottom: 10px; 
+            margin-bottom: 20px; 
+            text-shadow: 2px 2px #000; 
+        }
+        p.desc {
+            margin-bottom: 25px;
+            color: #dfb351;
+        }
+        /* Contenedor de Pestañas Dinámicas */
+        .tabs-container {
+            display: flex;
+            border-bottom: 2px solid #e5b54f;
+        }
+        .tab-button {
+            background-color: #1a1108;
+            color: #a67c37;
+            border: 2px solid #e5b54f;
+            border-bottom: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            margin-right: 5px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            transition: background 0.3s;
+        }
+        .tab-button.active {
+            background-color: #e5b54f;
+            color: #1a1108;
+            font-weight: bold;
+        }
+        /* Contenido de las Pestañas */
+        .tab-content {
+            display: none;
+            background-color: #1a1108;
+            border: 2px solid #e5b54f;
+            border-top: none;
+            padding: 20px;
+            text-align: justify;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #8c2323;
+            color: #fff;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .transcripcion {
+            border: 1px dashed #a67c37;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #23170b;
+            color: #d1a13b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Archivos del Personal (Joey Drew Studios)</h1>
+    <p class="desc">Selecciona un expediente de la mesa de trabajo para desplegar la información clasificada del antiguo personal y sus registros de audio recuperados.</p>
+
+    <!-- PESTAÑAS -->
+    <div class="tabs-container">
+        <button class="tab-button active" onclick="abrirExpediente(event, 'joey')">Joey Drew</button>
+        <button class="tab-button" onclick="abrirExpediente(event, 'wally')">Wally Franks</button>
+        <button class="tab-button" onclick="abrirExpediente(event, 'sammy')">Sammy Lawrence</button>
+    </div>
+
+    <!-- CONTENIDO EXPEDIENTE 1 -->
+    <div id="joey" class="tab-content active">
+        <div class="status-badge">Cargo: Director General / Fundador</div>
+        <p><strong>Descripción:</strong> Joey Drew es el excéntrico, visionario y manipulador propietario del estudio. Su obsesión con la idea de que los sueños pueden hacerse realidad mediante la voluntad absoluta lo llevó a endeudar a la compañía y a arrastrar a todos sus empleados a un abismo de experimentos industriales.</p>
+        <div class="transcripcion">
+            "Registro de Audio - Joey Drew:<br>
+            No hay nada malo en soñar. El problema es que la gente común se rinde antes de que el sueño se haga real. Si crees lo suficientemente fuerte, puedes burlar a la muerte misma, Henry. Puedes hacer que la tinta corra por las venas."
+        </div>
+    </div>
+
+    <!-- CONTENIDO EXPEDIENTE 2 -->
+    <div id="wally" class="tab-content">
+        <div class="status-badge">Cargo: Conserje Principal</div>
+        <p><strong>Descripción:</strong> Wally Franks representa la perspectiva del trabajador común y corriente dentro del taller. Sus constantes quejas sobre el desorden, las tuberías que gotean tinta por doquier y las extrañas decisiones de la gerencia sirven como la primera alerta de que las instalaciones estaban fuera de control.</p>
+        <div class="transcripcion">
+            "Registro de Audio - Wally Franks:<br>
+            A este paso, no entiendo qué es lo que Joey está planeando. La mitad de las llaves de presión no funcionan y la máquina de tinta inunda el sótano todos los días. Si esto sigue así, ¡yo me largo de aquí!"
+        </div>
+    </div>
+
+    <!-- CONTENIDO EXPEDIENTE 3 -->
+    <div id="sammy" class="tab-content">
+        <div class="status-badge">Cargo: Director de Música</div>
+        <p><strong>Descripción:</strong> El líder del departamento musical cayó rápidamente bajo el influjo mental del Demonio de Tinta debido a la exposición prolongada en los subniveles. Eventualmente, su cuerpo fue consumido por la sustancia negra, convirtiéndose en un siervo sectario enmascarado que ofrece sacrificios a su 'Señor'.</p>
+        <div class="transcripcion">
+            "Registro de Audio - Sammy Lawrence:<br>
+            Él aparece desde las sombras para derramar su bendición sobre mí. Una oveja de la oscuridad. Canta una canción de cuna, Henry... Libérame, te lo ruego, sácame de este infierno líquido."
+        </div>
+    </div>
+
+    <script>
+        function abrirExpediente(evt, nombrePersonaje) {
+            // Esconder todos los contenidos de las pestañas
+            var contenidos = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contenidos.length; i++) {
+                contenidos[i].className = contenidos[i].className.replace(" active", "");
+            }
+
+            // Quitar la clase active de todos los botones
+            var botones = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < botones.length; i++) {
+                botones[i].className = botones[i].className.replace(" active", "");
+            }
+
+            // Mostrar el archivo seleccionado y marcar el botón como activo
+            document.getElementById(nombrePersonaje).className += " active";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>
